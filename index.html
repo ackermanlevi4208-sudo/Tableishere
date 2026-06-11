@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Table Is Here — Private Meeting Rooms in Patna</title>
+<meta name="description" content="Table Is Here offers design-led, private meeting rooms in Patna for focused teams. Book by the hour. Call +91 91225 88807.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,300..600&family=Fragment+Mono:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          'display': ['"Fraunces"', 'Georgia', 'serif'],
+          'sans': ['"DM Sans"', 'Inter', 'system-ui', 'sans-serif'],
+          'mono': ['"Fragment Mono"', 'monospace'],
+        },
+        colors: {
+          paper: '#F7F4F0',
+          ink: '#1c1b19',
+          clay: '#C25A3A',
+          clayHover: '#a84b2f',
+          stone: '#6B625C',
+          line: '#E3DCD4',
+          fog: '#EFEBE6',
+          sage: '#5b6b5a',
+        }
+      }
+    }
+  }
+</script>
+<style type="text/tailwindcss">
+  body { background-color: #F7F4F0; color: #1c1b19; }
+  .display-italic { font-style: italic; font-weight: 400; }
+  .soft-shadow { box-shadow: 0 20px 60px rgba(28,27,25,0.06); }
+  .soft-shadow-sm { box-shadow: 0 8px 30px rgba(28,27,25,0.06); }
+  .grain:before {
+    content:''; position:absolute; inset:0; opacity:.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    pointer-events:none;
+  }
+  .fade-up { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .fade-up.in { opacity: 1; transform: translateY(0); }
+  input, select { background: #fff; }
+  input:focus, select:focus, textarea:focus { outline: none; box-shadow: 0 0 0 2px #C25A3A33; border-color: #C25A3A; }
+  ::selection { background:#C25A3A; color:white; }
+  /* Custom scrollbar minimal */
+  ::-webkit-scrollbar { width: 8px; height:8px;}
+  ::-webkit-scrollbar-thumb { background: #d5cdc5;}
+</style>
+</head>
+<body class="font-sans antialiased">
+  <!-- Top Bar -->
+  <div class="w-full text-[11.5px] tracking-wider uppercase font-mono text-stone/80 border-b border-line bg-paper/90">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-2.5 flex justify-between items-center">
+      <span>Patna • Boring Road • Open daily 8am – 10pm</span>
+      <a href="tel:+919122588807" class="hidden sm:block hover:text-ink transition">Call to book: +91 91225 88807</a>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <header id="siteHeader" class="sticky top-0 z-40 bg-paper/90 backdrop-blur-xl border-b border-line transition-all">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 h-[72px] flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full border border-ink/20 flex items-center justify-center font-display text-[17px]">t</div>
+        <div class="leading-tight">
+          <div class="font-display text-[20px] tracking-tight -mb-0.5">table is here.</div>
+          <div class="text-[10.5px] uppercase tracking-widest text-stone font-mono">Meeting Rooms • Patna</div>
+        </div>
+      </a>
+      <nav class="hidden lg:flex items-center gap-9 text-[14.5px] text-stone">
+        <a href="#spaces" class="hover:text-ink transition">Spaces</a>
+        <a href="#gallery" class="hover:text-ink transition">Gallery</a>
+        <a href="#about" class="hover:text-ink transition">About</a>
+        <a href="#bookings" class="hover:text-ink transition">Live Board</a>
+        <a href="#amenities" class="hover:text-ink transition">Amenities</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="https://wa.me/919122588807?text=Hi%20Table%20Is%20Here%2C%20I%27d%20like%20to%20book%20a%20meeting%20room." target="_blank" rel="noopener" class="hidden sm:flex items-center gap-2 text-[13.5px] text-stone hover:text-ink transition">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>WhatsApp</span>
+        </a>
+        <a href="tel:+919122588807" class="bg-ink text-paper px-4 py-2.5 rounded-full text-[13.5px] font-medium hover:bg-neutral-800 transition flex items-center gap-2">
+          Book Now
+          <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+        </a>
+        <button id="menuBtn" class="lg:hidden p-2 rounded-full border border-line">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-line bg-paper">
+      <div class="px-6 py-4 flex flex-col gap-4 text-[15px] text-stone">
+        <a href="#spaces" class="mobile-link">Spaces</a>
+        <a href="#gallery" class="mobile-link">Gallery</a>
+        <a href="#about" class="mobile-link">About</a>
+        <a href="#bookings" class="mobile-link">Live Board</a>
+        <a href="#amenities" class="mobile-link">Amenities</a>
+        <a href="tel:+919122588807" class="text-ink font-medium">Call +91 91225 88807</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" class="relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-16 lg:pt-28 pb-16 lg:pb-24">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-6 items-center">
+        <!-- Left -->
+        <div class="lg:col-span-6 fade-up">
+          <div class="inline-flex items-center gap-2 text-[11px] uppercase tracking-widest font-mono text-stone border border-line rounded-full px-3 py-1.5 bg-white/60 mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
+            3 rooms available today
+          </div>
+          <h1 class="font-display text-[52px] sm:text-[72px] lg:text-[84px] leading-[0.92] tracking-[-0.025em]">
+            Meeting rooms,<br>
+            <span class="display-italic">done right.</span>
+          </h1>
+          <p class="mt-6 text-[18px] leading-relaxed text-stone max-w-[480px]">
+            Private, design-led spaces in Patna for pitch meetings, founders’ huddles, and workshops that actually finish on time. Quiet, fast Wi-Fi, great coffee, zero fuss.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 mt-8">
+            <a href="#reserve" class="bg-clay hover:bg-clayHover text-white px-6 py-3.5 rounded-full text-[15px] font-medium transition soft-shadow-sm">Reserve a Table</a>
+            <a href="#spaces" class="px-6 py-3.5 rounded-full text-[15px] border border-line bg-white hover:border-stone/30 transition">See the rooms</a>
+          </div>
+          <div class="flex flex-wrap gap-8 mt-10 text-[13px] text-stone">
+            <div><span class="font-mono text-ink">₹799/hr</span> — starting</div>
+            <div><span class="font-mono text-ink">1 Gbps</span> — fiber</div>
+            <div><span class="font-mono text-ink">8am – 10pm</span> — daily</div>
+          </div>
+          <div class="mt-10 flex items-center gap-5 text-[13px] text-stone">
+            <div class="flex -space-x-2">
+              <img src="https://i.pravatar.cc/40?img=32" class="w-8 h-8 rounded-full ring-2 ring-paper" alt="">
+              <img src="https://i.pravatar.cc/40?img=12" class="w-8 h-8 rounded-full ring-2 ring-paper" alt="">
+              <img src="https://i.pravatar.cc/40?img=5" class="w-8 h-8 rounded-full ring-2 ring-paper" alt="">
+            </div>
+            <p class="max-w-[280px] leading-snug">Trusted by 140+ Patna teams. <span class="text-ink">4.9 / 5 avg. rating</span></p>
+          </div>
+        </div>
+
+        <!-- Right Visual -->
+        <div class="lg:col-span-6 relative fade-up">
+          <div class="relative rounded-[28px] overflow-hidden soft-shadow bg-white">
+            <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?q=80&w=1600&auto=format&fit=crop" class="w-full h-[520px] lg:h-[600px] object-cover" alt="Table Is Here - Boardroom, Patna">
+            <div class="absolute top-4 left-4 bg-paper/92 backdrop-blur rounded-2xl px-4 py-3 text-[11px] font-mono uppercase tracking-wider text-stone soft-shadow-sm">
+              Boring Road, Patna
+            </div>
+          </div>
+          <!-- Floating booking card -->
+          <div class="absolute -bottom-6 -left-4 sm:left-6 bg-white rounded-[20px] soft-shadow px-5 py-4 w-[300px] border border-line">
+            <div class="text-[11px] uppercase tracking-widest font-mono text-stone mb-2">Next available</div>
+            <div class="font-display text-[22px]">The Boardroom • Today, 4:30 PM</div>
+            <div class="mt-3 flex items-center justify-between text-[13px]">
+              <span class="text-stone">12 seats • 4K display</span>
+              <a href="tel:+919122588807" class="text-clay font-medium hover:underline">Hold it →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGO STRIP / TRUST -->
+  <section class="border-y border-line bg-[#F1EDE7]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-6 flex flex-wrap items-center gap-x-10 gap-y-3 text-[11.5px] uppercase tracking-widest font-mono text-stone/80">
+      <span class="text-stone">Trusted by local teams at:</span>
+      <span>Nordic Patna</span>
+      <span>Venturise</span>
+      <span>CraftGrid</span>
+      <span>Paperplane</span>
+      <span>Buildwell Bihar</span>
+      <span class="ml-auto hidden md:block">GST Invoices • UPI • Cards</span>
+    </div>
+  </section>
+
+  <!-- SPACES -->
+  <section id="spaces" class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
+    <div class="flex flex-wrap items-end justify-between gap-6 mb-12 fade-up">
+      <div>
+        <div class="text-[11px] uppercase tracking-widest font-mono text-stone">Our Spaces</div>
+        <h2 class="font-display text-[44px] md:text-[56px] tracking-tight leading-[1.05] mt-2">Four rooms. <span class="display-italic">Zero distractions.</span></h2>
+      </div>
+      <p class="max-w-sm text-stone text-[16px] leading-relaxed">All rooms are sound-treated, naturally lit, and set up in 5 minutes. Bring your team, we handle the rest.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-7 lg:gap-8">
+      <!-- Room 1 -->
+      <div class="bg-white rounded-[26px] overflow-hidden border border-line soft-shadow-sm group fade-up">
+        <div class="relative">
+          <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=1400&auto=format&fit=crop" class="h-[320px] w-full object-cover transition duration-700 group-hover:scale-[1.03]" alt="The Boardroom">
+          <div class="absolute top-4 left-4 text-[11px] font-mono bg-white/90 px-3 py-1.5 rounded-full">Most booked</div>
+          <div class="absolute bottom-4 right-4 bg-ink text-paper text-[12px] font-mono px-3 py-1.5 rounded-full">₹1,199 / hr</div>
+        </div>
+        <div class="p-7">
+          <div class="flex items-baseline justify-between">
+            <h3 class="font-display text-[30px]">The Boardroom</h3>
+            <span class="text-[13px] text-stone">12 seats</span>
+          </div>
+          <p class="text-stone mt-2 text-[15px]">Classic walnut table, leather chairs, 75” 4K display, ceiling mics for hybrid calls. Best for investor pitches and client reviews.</p>
+          <div class="flex flex-wrap gap-2 mt-4 text-[12px] text-stone">
+            <span class="bg-fog px-2.5 py-1 rounded-full">4K Display</span>
+            <span class="bg-fog px-2.5 py-1 rounded-full">Hybrid-ready</span>
+            <span class="bg-fog px-2.5 py-1 rounded-full">Whiteboard wall</span>
+          </div>
+          <div class="mt-5 flex gap-3">
+            <button data-room="The Boardroom" class="book-room-btn text-[14px] font-medium text-clay hover:underline">Book this room →</button>
+            <span class="text-stone text-[13px]">or call +91 91225 88807</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 2 -->
+      <div class="bg-white rounded-[26px] overflow-hidden border border-line soft-shadow-sm group fade-up">
+        <div class="relative">
+          <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=1400&auto=format&fit=crop" class="h-[320px] w-full object-cover transition duration-700 group-hover:scale-[1.03]" alt="The Studio">
+          <div class="absolute bottom-4 right-4 bg-ink text-paper text-[12px] font-mono px-3 py-1.5 rounded-full">₹899 / hr</div>
+        </div>
+        <div class="p-7">
+          <div class="flex items-baseline justify-between">
+            <h3 class="font-display text-[30px]">The Studio</h3>
+            <span class="text-[13px] text-stone">6 seats</span>
+          </div>
+          <p class="text-stone mt-2 text-[15px]">Warm oak, soft daylight, writable glass. Perfect for sprints, design reviews and focused founder sessions.</p>
+          <div class="flex flex-wrap gap-2 mt-4 text-[12px] text-stone">
+            <span class="bg-fog px-2.5 py-1 rounded-full">Writable glass</span>
+            <span class="bg-fog px-2.5 py-1 rounded-full">USB-C hubs</span>
+            <span class="bg-fog px-2.5 py-1 rounded-full">Quiet</span>
+          </div>
+          <div class="mt-5 flex gap-3">
+            <button data-room="The Studio" class="book-room-btn text-[14px] font-medium text-clay hover:underline">Book this room →</button>
+            <span class="text-stone text-[13px]">or call +91 91225 88807</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 3 -->
+      <div class="bg-white rounded-[26px] overflow-hidden border border-line soft-shadow-sm group fade-up">
+        <div class="relative">
+          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=1400&auto=format&fit=crop" class="h-[290px] w-full object-cover transition duration-700 group-hover:scale-[1.03]" alt="The Nook">
+          <div class="absolute bottom-4 right-4 bg-ink text-paper text-[12px] font-mono px-3 py-1.5 rounded-full">₹799 / hr</div>
+        </div>
+        <div class="p-7">
+          <div class="flex items-baseline justify-between">
+            <h3 class="font-display text-[30px]">The Nook</h3>
+            <span class="text-[13px] text-stone">4 seats</span>
+          </div>
+          <p class="text-stone mt-2 text-[15px]">Cozy, quiet, and fast to book. Great for 1:1s, interviews and closing calls.</p>
+          <div class="flex flex-wrap gap-2 mt-4 text-[12px] text-stone">
+            <span class="bg-fog px-2.5 py-1 rounded-full">Acoustic panels</span>
+            <span class="bg-fog px-2.5 py-1 rounded-full">55” Display</span>
+          </div>
+          <div class="mt-3">
+            <button data-room="The Nook" class="book-room-btn text-[14px] font-medium text-clay hover:underline">Book this room →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 4 -->
+      <div class="bg-white rounded-[26px] overflow-hidden border border-line soft-shadow-sm group fade-up">
+        <div class="relative">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1400&auto=format&fit=crop" class="h-[290px] w-full object-cover transition duration-700 group-hover:scale-[1.03]" alt="The Forum">
+          <div class="absolute top-4 left-4 text-[11px] font-mono bg-white/90 px-3 py-1.5 rounded-full">Workshops</div>
+          <div class="absolute bottom-4 right-4 bg-ink text-paper text-[12px] font-mono px-3 py-1.5 rounded-full">₹1,899 / hr</div>
+        </div>
+        <div class="p-7">
+          <div class="flex items-baseline justify-between">
+            <h3 class="font-display text-[30px]">The Forum</h3>
+            <span class="text-[13px] text-stone">20 seats</span>
+          </div>
+          <p class="text-stone mt-2 text-[15px]">Modular tables, dual displays, and a pantry nook. Run workshops, team offsites, and trainings.</p>
+          <div class="flex flex-wrap gap-2 mt-4 text-[12px] text-stone">
+            <span class="bg-fog px-2.5 py-1 rounded-full">Modular</span>
+            <span class="bg-fog px-2.5 py-1 rounded-full">Dual Screens</span>
+            <span class="bg-fog px-2.5 py-1 rounded-full">Pantry access</span>
+          </div>
+          <div class="mt-3">
+            <button data-room="The Forum" class="book-room-btn text-[14px] font-medium text-clay hover:underline">Book this room →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVE / BOOKING WIDGET -->
+  <section id="reserve" class="bg-[#EEE8E0] border-y border-line relative grain">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
+      <div class="grid lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5 fade-up">
+          <div class="text-[11px] uppercase tracking-widest font-mono text-stone">Book a Table</div>
+          <h2 class="font-display text-[46px] md:text-[56px] leading-[1.03] tracking-tight mt-3">Reserve in <span class="display-italic">60 seconds.</span></h2>
+          <p class="text-stone mt-4 text-[16.5px] leading-relaxed max-w-md">
+            Fill in your details. Your booking is instantly added to our Live Board, then confirm by phone — <strong class="text-ink font-medium">+91 91225 88807</strong>. We hold your room for 20 minutes. WhatsApp confirmations welcome.
+          </p>
+          <div class="mt-7 bg-white rounded-2xl border border-line p-5 text-[13.5px] text-stone leading-relaxed">
+            <div class="font-medium text-ink mb-1">How booking works</div>
+            1. Pick room & time → 2. Tap “Confirm via Call” → 3. We call you back in under 5 mins to lock it in. No prepayment for first-time bookings.
+          </div>
+          <div class="mt-6 flex flex-wrap gap-3 text-[13px]">
+            <a href="tel:+919122588807" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-ink text-paper"><i data-lucide="phone" class="w-4 h-4"></i> Call to book</a>
+            <a href="https://wa.me/919122588807?text=Hi%20Table%20Is%20Here%2C%20I%27d%20like%20to%20book%20a%20meeting%20room%20today." target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-line bg-white"><i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp</a>
+          </div>
+        </div>
+
+        <!-- Form Card -->
+        <div class="lg:col-span-7 fade-up">
+          <form id="bookingForm" class="bg-white rounded-[28px] border border-line soft-shadow p-6 md:p-9">
+            <div class="grid md:grid-cols-2 gap-5">
+              <div>
+                <label class="text-[11px] uppercase tracking-wide font-mono text-stone">Full Name</label>
+                <input required id="b_name" type="text" placeholder="Aarav Sharma" class="mt-1.5 w-full rounded-xl border border-line px-4 py-3.5 text-[15px]">
+              </div>
+              <div>
+                <label class="text-[11px] uppercase tracking-wide font-mono text-stone">Phone</label>
+                <input required id="b_phone" type="tel" placeholder="+91 9XXXXXXXXX" class="mt-1.5 w-full rounded-xl border border-line px-4 py-3.5 text-[15px]">
+              </div>
+              <div>
+                <label class="text-[11px] uppercase tracking-wide font-mono text-stone">Room</label>
+                <select id="b_room" class="mt-1.5 w-full rounded-xl border border-line px-4 py-3.5 text-[15px]">
+                  <option>The Boardroom — 12 seats</option>
+                  <option>The Studio — 6 seats</option>
+                  <option>The Nook — 4 seats</option>
+                  <option>The Forum — 20 seats</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[11px] uppercase tracking-wide font-mono text-stone">Guests</label>
+                <select id="b_guests" class="mt-1.5 w-full rounded-xl border border-line px-4 py-3.5 text-[15px]">
+                  <option>2–4 people</option>
+                  <option>5–8 people</option>
+                  <option>9–12 people</option>
+                  <option>13–20 people</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[11px] uppercase tracking-wide font-mono text-stone">Date</label>
+                <input required id="b_date" type="date" class="mt-1.5 w-full rounded-xl border border-line px-4 py-3.5 text-[15px]">
+              </div>
+              <div>
+                <label class="text-[11px] uppercase tracking-wide font-mono text-stone">Time Slot</label>
+                <select id="b_time" class="mt-1.5 w-full rounded-xl border border-line px-4 py-3.5 text-[15px]">
+                  <option>09:00 – 11:00</option>
+                  <option>11:30 – 13:30</option>
+                  <option>14:00 – 16:00</option>
+                  <option>16:30 – 18:30</option>
+                  <option>19:00 – 21:00</option>
+                </select>
+              </div>
+              <div class="md:col-span-2">
+                <label class="text-[11px] uppercase tracking-wide font-mono text-stone">Notes (optional)</label>
+                <input id="b_notes" type="text" placeholder="Projector needed, coffee for 6, GST invoice, etc." class="mt-1.5 w-full rounded-xl border border-line px-4 py-3.5 text-[15px]">
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mt-7 pt-6 border-t border-line">
+              <div class="text-[13px] text-stone">
+                All bookings appear on our <a href="#bookings" class="underline text-ink">Live Booking Board</a>.<br>
+                Final confirmation via <strong class="text-ink">+91 91225 88807</strong>
+              </div>
+              <button type="submit" class="bg-clay hover:bg-clayHover text-white px-6 py-3.5 rounded-full text-[15px] font-medium transition w-full sm:w-auto">
+                Confirm via Call
+              </button>
+            </div>
+            <p class="text-[12px] text-stone mt-4">By submitting, your request is saved locally and we’ll call you to confirm. No card required.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
+    <div class="grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-6 fade-up">
+        <div class="relative rounded-[28px] overflow-hidden soft-shadow">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1400&auto=format&fit=crop" class="w-full h-[520px] object-cover" alt="Meeting environment">
+        </div>
+      </div>
+      <div class="lg:col-span-6 fade-up">
+        <div class="text-[11px] uppercase tracking-widest font-mono text-stone">About Table Is Here</div>
+        <h2 class="font-display text-[44px] md:text-[54px] leading-[1.05] tracking-tight mt-3">A calm, well-run place<br><span class="display-italic">to get work done.</span></h2>
+        <p class="text-stone mt-5 text-[16.5px] leading-relaxed max-w-xl">
+          We built Table Is Here because great meetings shouldn’t depend on a noisy café or an overbooked hotel lobby. Our four rooms on Boring Road are purpose-built for focus — warm lighting, proper acoustics, fast internet, and a host who actually cares if your call starts on time.
+        </p>
+        <div class="grid sm:grid-cols-2 gap-6 mt-8 text-[14.5px] text-stone">
+          <div>
+            <div class="font-medium text-ink mb-1">Hospitality-first</div>
+            Filter coffee on arrival, still water, whiteboards cleaned between sessions, cables that actually work.
+          </div>
+          <div>
+            <div class="font-medium text-ink mb-1">Simple pricing</div>
+            Pay by the hour. GST invoices instantly. Monthly packs for regular teams.
+          </div>
+          <div>
+            <div class="font-medium text-ink mb-1">Privacy by default</div>
+            Frosted glass, sound insulation, and no walk-ins during your slot.
+          </div>
+          <div>
+            <div class="font-medium text-ink mb-1">Easy access</div>
+            Ground floor. Parking for 2-wheelers. 4 mins from Patliputra Junction.
+          </div>
+        </div>
+        <div class="mt-8 flex gap-3">
+          <a href="#gallery" class="px-5 py-3 rounded-full border border-line bg-white text-[14px]">View the environment</a>
+          <a href="tel:+919122588807" class="px-5 py-3 rounded-full bg-ink text-paper text-[14px]">Talk to a host</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AMENITIES -->
+  <section id="amenities" class="bg-white border-y border-line">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20">
+      <div class="grid lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-4 fade-up">
+          <h3 class="font-display text-[38px] leading-tight">Everything you need, nothing you don’t.</h3>
+          <p class="text-stone mt-3">Consistent, reliable, and quietly premium.</p>
+        </div>
+        <div class="lg:col-span-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-y-8 gap-x-10 text-[14.5px] text-stone fade-up">
+          <div><div class="font-medium text-ink mb-1">1 Gbps Airtel Fiber</div>Enterprise Wi-Fi 6, guest network & ethernet.</div>
+          <div><div class="font-medium text-ink mb-1">4K Displays + HDMI / USB-C</div>Plug-and-present in 15 seconds.</div>
+          <div><div class="font-medium text-ink mb-1">Hybrid Call Ready</div>Ceiling mics & 4K cam in Boardroom.</div>
+          <div><div class="font-medium text-ink mb-1">Whiteboards & Markers</div>Floor-to-ceiling glass in The Studio.</div>
+          <div><div class="font-medium text-ink mb-1">Barista Coffee & Tea</div>Unlimited, included.</div>
+          <div><div class="font-medium text-ink mb-1">Printing & Stationery</div>Ask the host, we’ll handle it.</div>
+          <div><div class="font-medium text-ink mb-1">AC & Air Purified</div>Quiet, 22–24°C, always fresh.</div>
+          <div><div class="font-medium text-ink mb-1">Privacy Glass</div>Frosted, sound-treated walls.</div>
+          <div><div class="font-medium text-ink mb-1">GST Invoices</div>Instant PDF to email/WhatsApp.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
+    <div class="flex items-end justify-between mb-10 fade-up">
+      <div>
+        <div class="text-[11px] uppercase tracking-widest font-mono text-stone">Gallery</div>
+        <h2 class="font-display text-[44px] md:text-[52px] tracking-tight">The environment</h2>
+      </div>
+      <div class="text-[13.5px] text-stone hidden md:block">Click any photo to enlarge</div>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-12 gap-4 md:gap-5 auto-rows-[180px] md:auto-rows-[220px]">
+      <button class="gallery-item md:col-span-7 md:row-span-2 relative rounded-[22px] overflow-hidden group">
+        <img src="https://images.unsplash.com/photo-1497366858526-0766cadbe8fa?q=80&w=1400&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500" alt="">
+      </button>
+      <button class="gallery-item md:col-span-5 relative rounded-[22px] overflow-hidden group">
+        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=1200&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500" alt="">
+      </button>
+      <button class="gallery-item md:col-span-5 relative rounded-[22px] overflow-hidden group">
+        <img src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?q=80&w=1200&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500" alt="">
+      </button>
+      <button class="gallery-item md:col-span-4 relative rounded-[22px] overflow-hidden group">
+        <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?q=80&w=1200&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500" alt="">
+      </button>
+      <button class="gallery-item md:col-span-4 relative rounded-[22px] overflow-hidden group">
+        <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=1200&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500" alt="">
+      </button>
+      <button class="gallery-item md:col-span-4 relative rounded-[22px] overflow-hidden group">
+        <img src="https://images.unsplash.com/photo-1604328698695-f76ea9498e76?q=80&w=1200&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500" alt="">
+      </button>
+    </div>
+    <div class="text-center mt-8 text-stone text-[14px]">Warm oak, soft daylight, acoustic comfort. Designed for calm, focused conversations.</div>
+  </section>
+
+  <!-- LIVE BOOKING BOARD -->
+  <section id="bookings" class="bg-[#F0EBE4] border-y border-line relative">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-24">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8 fade-up">
+        <div>
+          <div class="text-[11px] uppercase tracking-widest font-mono text-stone">Transparency</div>
+          <h2 class="font-display text-[44px] md:text-[52px]">Live Booking Board</h2>
+          <p class="text-stone mt-2 max-w-xl">Every confirmed and pending reservation at Table Is Here appears here in real-time. Book your slot — it will show up instantly.</p>
+        </div>
+        <div class="flex items-center gap-2 text-[12px] text-stone bg-white border border-line rounded-full px-3 py-1.5">
+          <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span> Live • Patna, IST
+        </div>
+      </div>
+
+      <div class="bg-white rounded-[24px] border border-line soft-shadow overflow-hidden fade-up">
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-[14px]">
+            <thead class="bg-fog/80 text-[11px] uppercase tracking-wider text-stone font-mono">
+              <tr>
+                <th class="text-left px-5 py-3 font-medium">Date</th>
+                <th class="text-left px-5 py-3 font-medium">Time</th>
+                <th class="text-left px-5 py-3 font-medium">Room</th>
+                <th class="text-left px-5 py-3 font-medium">Booked by</th>
+                <th class="text-left px-5 py-3 font-medium">Guests</th>
+                <th class="text-left px-5 py-3 font-medium">Status</th>
+                <th class="text-left px-5 py-3 font-medium">Contact</th>
+              </tr>
+            </thead>
+            <tbody id="bookingsTableBody" class="divide-y divide-line">
+              <!-- JS injected -->
+            </tbody>
+          </table>
+        </div>
+        <div class="px-5 py-3 text-[12.5px] text-stone border-t border-line bg-[#FBF9F7] flex flex-wrap justify-between gap-3">
+          <span>New bookings appear here automatically. For urgent same-day holds, call <a href="tel:+919122588807" class="text-ink underline">+91 91225 88807</a>.</span>
+          <button id="clearBookingsBtn" class="text-stone hover:text-ink underline">Clear my local bookings</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="max-w-7xl mx-auto px-6 lg:px-10 py-20">
+    <div class="grid md:grid-cols-3 gap-8 text-[15.5px] leading-relaxed text-stone">
+      <div class="fade-up">
+        <div class="font-display text-[26px] text-ink mb-3">“The only place in Patna where our client calls don’t echo.”</div>
+        <div class="text-[13px]">— Riya K., Product Lead, Venturise</div>
+      </div>
+      <div class="fade-up">
+        <div class="font-display text-[26px] text-ink mb-3">“Booked at 11, pitched at 2. Seamless.”</div>
+        <div class="text-[13px]">— Kunal S., Founder</div>
+      </div>
+      <div class="fade-up">
+        <div class="font-display text-[26px] text-ink mb-3">“Quiet, fast Wi-Fi, and coffee that’s actually good.”</div>
+        <div class="text-[13px]">— Anjali M., Design Director</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION / CTA Footer band -->
+  <section class="bg-ink text-[#E9E4DE]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-20 grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 fade-up">
+        <div class="text-[11px] uppercase tracking-widest font-mono text-[#c7bfb7]">Visit us</div>
+        <h3 class="font-display text-[42px] md:text-[54px] leading-[1.04] mt-2 text-[#F7F3EE]">Boring Road, Patna.<br><span class="display-italic text-[#d8cfc6]">Ground floor, easy parking.</span></h3>
+        <p class="mt-4 text-[#c7bfb7] max-w-md">Table Is Here — 2nd Floor, Anand Tower, Boring Road Crossing, Patna – 800001, Bihar. Open 8:00 AM – 10:00 PM, 7 days.</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="tel:+919122588807" class="bg-[#F7F3EE] text-ink px-5 py-3 rounded-full text-[14.5px] font-medium">Call +91 91225 88807</a>
+          <a href="https://wa.me/919122588807?text=Hi%20Table%20Is%20Here%2C%20I%27d%20like%20to%20check%20availability." target="_blank" rel="noopener" class="px-5 py-3 rounded-full text-[14.5px] border border-[#3a3633] hover:border-[#5a5450] transition text-[#e8e1d9]">WhatsApp us</a>
+        </div>
+      </div>
+      <div class="lg:col-span-5 fade-up">
+        <div class="rounded-[24px] bg-[#23211f] border border-[#342f2b] p-7">
+          <div class="text-[11px] uppercase tracking-widest font-mono text-[#b9afa5]">Hours & Rates</div>
+          <ul class="mt-4 space-y-2 text-[14.5px] text-[#d9d2ca]">
+            <li class="flex justify-between"><span>Mon – Sun</span><span>8am – 10pm</span></li>
+            <li class="flex justify-between"><span>The Nook (4p)</span><span>₹799 / hr</span></li>
+            <li class="flex justify-between"><span>The Studio (6p)</span><span>₹899 / hr</span></li>
+            <li class="flex justify-between"><span>The Boardroom (12p)</span><span>₹1,199 / hr</span></li>
+            <li class="flex justify-between"><span>The Forum (20p)</span><span>₹1,899 / hr</span></li>
+          </ul>
+          <div class="mt-4 text-[12.5px] text-[#a99b8d]">GST invoices, UPI, Cards & Cash accepted. Monthly passes available.</div>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-[#2b2825]">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 py-9 flex flex-wrap items-center justify-between gap-6 text-[13.5px] text-[#b8aba0]">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full border border-[#3a3633] flex items-center justify-center font-display text-[16px] text-[#e9e2da]">t</div>
+          <div>
+            <div class="text-[#e9e2da]">table is here.</div>
+            <div class="text-[12px]">© 2026 Table Is Here, Patna</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-6">
+          <a href="#spaces" class="hover:text-[#e9e2da]">Spaces</a>
+          <a href="#gallery" class="hover:text-[#e9e2da]">Gallery</a>
+          <a href="#about" class="hover:text-[#e9e2da]">About</a>
+          <a href="#bookings" class="hover:text-[#e9e2da]">Live Board</a>
+          <a href="tel:+919122588807" class="hover:text-[#e9e2da]">+91 91225 88807</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-ink text-paper px-5 py-3 rounded-full text-[13.5px] shadow-xl opacity-0 pointer-events-none transition-all z-50">
+    Booking added to Live Board.
+  </div>
+
+  <!-- Gallery Lightbox -->
+  <div id="lightbox" class="fixed inset-0 bg-black/85 hidden z-[60] items-center justify-center p-4">
+    <button id="lightboxClose" class="absolute top-5 right-5 text-white/80 hover:text-white text-[13px] uppercase tracking-wider font-mono">Close ✕</button>
+    <img id="lightboxImg" src="" alt="" class="max-h-[86vh] max-w-[92vw] rounded-2xl shadow-2xl object-contain">
+  </div>
+
+<script>
+  lucide.createIcons();
+
+  // Mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn?.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+  document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', ()=> mobileMenu.classList.add('hidden')));
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if(id.length > 1){
+        e.preventDefault();
+        document.querySelector(id)?.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    });
+  });
+
+  // Fade in observer
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} })
+  }, {threshold: .12});
+  document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+
+  // Set min date today (IST)
+  const dateInput = document.getElementById('b_date');
+  const today = new Date();
+  const yyyy = today.getFullYear();
+  const mm = String(today.getMonth()+1).padStart(2,'0');
+  const dd = String(today.getDate()).padStart(2,'0');
+  dateInput.min = `${yyyy}-${mm}-${dd}`;
+  dateInput.value = `${yyyy}-${mm}-${dd}`;
+
+  // Book room buttons -> scroll to form and preselect
+  document.querySelectorAll('.book-room-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const roomName = btn.dataset.room;
+      const select = document.getElementById('b_room');
+      [...select.options].forEach((opt,i)=>{ if(opt.text.includes(roomName)) select.selectedIndex = i; });
+      document.getElementById('reserve').scrollIntoView({behavior:'smooth'});
+      document.getElementById('b_name').focus();
+    });
+  });
+
+  // Bookings persistence
+  const BOOKINGS_KEY = 'tih_bookings_v2';
+  const seedBookings = [
+    {id:'s1', date:'2026-02-12', time:'14:00 – 16:00', room:'The Boardroom', name:'Nordic Patna', guests:'9–12 people', status:'Confirmed', contact:'+91 98xxx xxx42'},
+    {id:'s2', date:'2026-02-12', time:'11:30 – 13:30', room:'The Studio', name:'Anjali M.', guests:'5–8 people', status:'Confirmed', contact:'+91 91xxx xxx07'},
+    {id:'s3', date:'2026-02-13', time:'16:30 – 18:30', room:'The Nook', name:'Kunal S.', guests:'2–4 people', status:'Confirmed', contact:'+91 99xxx xxx21'},
+    {id:'s4', date:'2026-02-13', time:'09:00 – 11:00', room:'The Forum', name:'CraftGrid Team', guests:'13–20 people', status:'Pending', contact:'+91 90xxx xxx33'},
+  ];
+
+  function getBookings(){
+    try {
+      const raw = localStorage.getItem(BOOKINGS_KEY);
+      if(!raw) return [...seedBookings];
+      const parsed = JSON.parse(raw);
+      return parsed.length ? parsed : [...seedBookings];
+    } catch(e){ return [...seedBookings]; }
+  }
+  function saveBookings(list){ localStorage.setItem(BOOKINGS_KEY, JSON.stringify(list)); }
+
+  function renderBookings(){
+    const tbody = document.getElementById('bookingsTableBody');
+    const list = getBookings().sort((a,b)=> (a.date + a.time).localeCompare(b.date + b.time));
+    tbody.innerHTML = list.map(b => `
+      <tr class="hover:bg-[#fcfaf7] transition">
+        <td class="px-5 py-3.5 font-mono text-[13px]">${formatDate(b.date)}</td>
+        <td class="px-5 py-3.5">${b.time}</td>
+        <td class="px-5 py-3.5 font-medium">${escapeHtml(b.room)}</td>
+        <td class="px-5 py-3.5">${escapeHtml(b.name)}</td>
+        <td class="px-5 py-3.5 text-stone">${escapeHtml(b.guests)}</td>
+        <td class="px-5 py-3.5">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11.5px] ${b.status==='Confirmed' ? 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200' : 'bg-amber-50 text-amber-800 ring-1 ring-amber-200'}">
+            <span class="w-1.5 h-1.5 rounded-full ${b.status==='Confirmed' ? 'bg-emerald-500' : 'bg-amber-500'}"></span>
+            ${b.status}
+          </span>
+        </td>
+        <td class="px-5 py-3.5 text-stone text-[13px]">${escapeHtml(b.contact || '—')}</td>
+      </tr>
+    `).join('');
+  }
+
+  function formatDate(iso){
+    try {
+      const d = new Date(iso + 'T12:00:00');
+      return d.toLocaleDateString('en-IN', { day:'2-digit', month:'short'});
+    } catch(e){ return iso }
+  }
+  function escapeHtml(s=''){ return s.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+  renderBookings();
+
+  // Booking form submit
+  const form = document.getElementById('bookingForm');
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const booking = {
+      id: 'b_' + Date.now(),
+      date: document.getElementById('b_date').value,
+      time: document.getElementById('b_time').value,
+      room: document.getElementById('b_room').value.split(' — ')[0],
+      name: document.getElementById('b_name').value.trim(),
+      guests: document.getElementById('b_guests').value,
+      status: 'Pending',
+      contact: document.getElementById('b_phone').value.trim(),
+      notes: document.getElementById('b_notes').value.trim(),
+    };
+    if(!booking.name || !booking.contact || !booking.date){ return; }
+    const list = getBookings();
+    list.unshift(booking);
+    saveBookings(list);
+    renderBookings();
+    showToast('Added to Live Board — calling +91 91225 88807…');
+    
+    // Prepare WhatsApp prefill
+    const waText = encodeURIComponent(`Hi Table Is Here, I'd like to confirm a booking:\nName: ${booking.name}\nRoom: ${booking.room}\nDate: ${booking.date}\nTime: ${booking.time}\nGuests: ${booking.guests}\nPhone: ${booking.contact}`);
+    const waUrl = `https://wa.me/919122588807?text=${waText}`;
+    
+    // Small delay then trigger call
+    setTimeout(()=>{
+      window.location.href = 'tel:+919122588807';
+      // Also open WhatsApp in new tab as backup if user cancels call (some browsers block)
+      setTimeout(()=> window.open(waUrl, '_blank', 'noopener'), 900);
+    }, 650);
+
+    form.reset();
+    dateInput.value = `${yyyy}-${mm}-${dd}`;
+  });
+
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.remove('opacity-0','translate-y-2');
+    t.classList.add('opacity-100');
+    setTimeout(()=>{
+      t.classList.add('opacity-0','translate-y-2');
+      t.classList.remove('opacity-100');
+    }, 3200);
+  }
+
+  document.getElementById('clearBookingsBtn').addEventListener('click', ()=>{
+    if(confirm('Clear your locally saved bookings? Seed bookings will reappear.')){
+      localStorage.removeItem(BOOKINGS_KEY);
+      renderBookings();
+      showToast('Local bookings cleared.');
+    }
+  });
+
+  // Gallery lightbox
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  document.querySelectorAll('.gallery-item img').forEach(img=>{
+    img.parentElement.addEventListener('click', ()=>{
+      lbImg.src = img.src;
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    });
+  });
+  document.getElementById('lightboxClose').addEventListener('click', closeLb);
+  lb.addEventListener('click', (e)=>{ if(e.target === lb) closeLb(); });
+  function closeLb(){ lb.classList.add('hidden'); lb.classList.remove('flex'); lbImg.src=''; }
+  document.addEventListener('keydown', e => { if(e.key==='Escape') closeLb(); });
+
+  // Sticky header shadow on scroll
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', ()=>{
+    if(window.scrollY > 8) header.classList.add('shadow-[0_10px_30px_rgba(0,0,0,0.04)]');
+    else header.classList.remove('shadow-[0_10px_30px_rgba(0,0,0,0.04)]');
+  });
+</script>
+</body>
+</html>

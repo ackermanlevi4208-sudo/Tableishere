@@ -307,68 +307,60 @@
 
         <!-- Form Card -->
         <div class="lg:col-span-7 fade-up">
-          <form id="bookingForm" class="bg-white rounded-[28px] border border-line soft-shadow p-6 md:p-9">
-            <div class="grid md:grid-cols-2 gap-5">
-              <div>
-                <label class="text-[11px] uppercase tracking-wide font-mono text-stone">Full Name</label>
-                <input required id="b_name" type="text" placeholder="Aarav Sharma" class="mt-1.5 w-full rounded-xl border border-line px-4 py-3.5 text-[15px]">
-              </div>
-              <div>
-                <label class="text-[11px] uppercase tracking-wide font-mono text-stone">Phone</label>
-                <input required id="b_phone" type="tel" placeholder="+91 9XXXXXXXXX" class="mt-1.5 w-full rounded-xl border border-line px-4 py-3.5 text-[15px]">
-              </div>
-              <div>
-                <label class="text-[11px] uppercase tracking-wide font-mono text-stone">Room</label>
-                <select id="b_room" class="mt-1.5 w-full rounded-xl border border-line px-4 py-3.5 text-[15px]">
-                  <option>The Boardroom — 12 seats</option>
-                  <option>The Studio — 6 seats</option>
-                  <option>The Nook — 4 seats</option>
-                  <option>The Forum — 20 seats</option>
-                </select>
-              </div>
-              <div>
-                <label class="text-[11px] uppercase tracking-wide font-mono text-stone">Guests</label>
-                <select id="b_guests" class="mt-1.5 w-full rounded-xl border border-line px-4 py-3.5 text-[15px]">
-                  <option>2–4 people</option>
-                  <option>5–8 people</option>
-                  <option>9–12 people</option>
-                  <option>13–20 people</option>
-                </select>
-              </div>
-              <div>
-                <label class="text-[11px] uppercase tracking-wide font-mono text-stone">Date</label>
-                <input required id="b_date" type="date" class="mt-1.5 w-full rounded-xl border border-line px-4 py-3.5 text-[15px]">
-              </div>
-              <div>
-                <label class="text-[11px] uppercase tracking-wide font-mono text-stone">Time Slot</label>
-                <select id="b_time" class="mt-1.5 w-full rounded-xl border border-line px-4 py-3.5 text-[15px]">
-                  <option>09:00 – 11:00</option>
-                  <option>11:30 – 13:30</option>
-                  <option>14:00 – 16:00</option>
-                  <option>16:30 – 18:30</option>
-                  <option>19:00 – 21:00</option>
-                </select>
-              </div>
-              <div class="md:col-span-2">
-                <label class="text-[11px] uppercase tracking-wide font-mono text-stone">Notes (optional)</label>
-                <input id="b_notes" type="text" placeholder="Projector needed, coffee for 6, GST invoice, etc." class="mt-1.5 w-full rounded-xl border border-line px-4 py-3.5 text-[15px]">
-              </div>
-            </div>
-            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mt-7 pt-6 border-t border-line">
-              <div class="text-[13px] text-stone">
-                All bookings appear on our <a href="#bookings" class="underline text-ink">Live Booking Board</a>.<br>
-                Final confirmation via <strong class="text-ink">+91 91225 88807</strong>
-              </div>
-              <button type="submit" class="bg-clay hover:bg-clayHover text-white px-6 py-3.5 rounded-full text-[15px] font-medium transition w-full sm:w-auto">
-                Confirm via Call
-              </button>
-            </div>
-            <p class="text-[12px] text-stone mt-4">By submitting, your request is saved locally and we’ll call you to confirm. No card required.</p>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
+          <!-- BOOKING FORM START -->
+<section style="padding:20px; max-width:500px; margin:auto;">
+  <h2>Book Appointment</h2>
+
+  <form id="bookingForm">
+    <input type="text" id="name" placeholder="Your Name" required style="width:100%;padding:10px;margin:5px 0;">
+    
+    <input type="tel" id="phone" placeholder="Phone Number" required style="width:100%;padding:10px;margin:5px 0;">
+    
+    <input type="email" id="email" placeholder="Email" required style="width:100%;padding:10px;margin:5px 0;">
+    
+    <input type="date" id="date" required style="width:100%;padding:10px;margin:5px 0;">
+    
+    <input type="time" id="time" required style="width:100%;padding:10px;margin:5px 0;">
+    
+    <textarea id="message" placeholder="Message (optional)" style="width:100%;padding:10px;margin:5px 0;"></textarea>
+
+    <button type="submit" style="width:100%;padding:12px;background:#28a745;color:white;border:none;">
+      Book Now
+    </button>
+  </form>
+
+  <p id="successMsg" style="color:green; display:none; margin-top:10px;">
+    Booking request sent on WhatsApp!
+  </p>
+</section>
+
+<script>
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+  let email = document.getElementById("email").value;
+  let date = document.getElementById("date").value;
+  let time = document.getElementById("time").value;
+  let message = document.getElementById("message").value;
+
+  let text = `New Booking:%0A
+Name: ${name}%0A
+Phone: ${phone}%0A
+Email: ${email}%0A
+Date: ${date}%0A
+Time: ${time}%0A
+Message: ${message}`;
+
+  let whatsappURL = `https://wa.me/919122588807?text=${text}`;
+
+  window.open(whatsappURL, "_blank");
+
+  document.getElementById("successMsg").style.display = "block";
+});
+</script>
+<!-- BOOKING FORM END -->
 
   <!-- ABOUT -->
   <section id="about" class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
